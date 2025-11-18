@@ -1,0 +1,71 @@
+id,complaint_text,category,urgency
+1,"There is a big pothole in front of the hospital causing accidents every day.",Potholes,High
+2,"Road near my apartment has multiple small potholes making it difficult to drive.",Potholes,Medium
+3,"Potholes on the highway have damaged several vehicles.",Potholes,High
+4,"Small cracks forming on the main road near the temple.",Potholes,Low
+5,"Deep pothole filled with rainwater, dangerous for bikers.",Potholes,High
+6,"Minor uneven road surface at the park entrance.",Potholes,Low
+7,"Large potholes near railway crossing need urgent repair.",Potholes,High
+8,"The main road has become bumpy with several pits.",Potholes,Medium
+9,"Road near school has small potholes forming after rain.",Potholes,Medium
+10,"Pothole near bus stop needs fixing before more damage occurs.",Potholes,Medium
+11,"Overflowing garbage bins outside our building for two days.",Garbage,High
+12,"Garbage not collected from our lane this week.",Garbage,Medium
+13,"Plastic waste dumped near the playground.",Garbage,Low
+14,"People throwing garbage near drainage causing foul smell.",Garbage,Medium
+15,"Garbage truck hasn’t come for three days, waste piling up.",Garbage,High
+16,"Empty bottles and wrappers scattered around market area.",Garbage,Low
+17,"Burning garbage near residential area causing smoke.",Garbage,High
+18,"Overflowing bins near bus stand causing traffic issues.",Garbage,Medium
+19,"Improper waste disposal near school compound.",Garbage,Medium
+20,"Need more garbage bins in our neighborhood.",Garbage,Low
+21,"Water supply has been cut off since morning in our area.",Water,High
+22,"Leaking water pipe near park wasting a lot of water.",Water,Medium
+23,"No drinking water in public tap since yesterday.",Water,High
+24,"Tap near temple is leaking continuously.",Water,Low
+25,"Water pressure is very low in the entire street.",Water,Medium
+26,"Water tanker not arriving on time for last 3 days.",Water,Medium
+27,"Main water line burst causing flooding on the road.",Water,High
+28,"Dirty and muddy water coming through taps.",Water,High
+29,"Public water tank overflow every morning wasting water.",Water,Low
+30,"Water supply irregular in the evening time.",Water,Medium
+31,"Frequent power cuts during evening hours in our locality.",Electricity,Medium
+32,"Electric pole near my house is sparking dangerously.",Electricity,High
+33,"Street lights not working for last one week.",Electricity,Medium
+34,"Transformer making loud noise, might explode.",Electricity,High
+35,"Loose wires hanging near the playground posing danger.",Electricity,High
+36,"Dim streetlights on main road, needs brighter bulbs.",Electricity,Low
+37,"Power outage since yesterday night.",Electricity,High
+38,"Street light near park flickering continuously.",Electricity,Low
+39,"No electricity in community hall for scheduled event.",Electricity,Medium
+40,"Electric meter not showing correct readings.",Electricity,Low
+41,"Blocked drainage causing foul smell in the entire street.",Drainage,High
+42,"Sewage water overflowing near my house gate.",Drainage,High
+43,"Drain near school clogged with plastic waste.",Drainage,Medium
+44,"Drain cleaning not done for weeks in our area.",Drainage,Medium
+45,"Manhole cover missing creating accident risk.",Drainage,High
+46,"Slow water flow in drainage near market area.",Drainage,Low
+47,"Open drain causing mosquitoes and odor.",Drainage,Medium
+48,"Rainwater not draining properly on main road.",Drainage,Medium
+49,"Drain pipe broken near the park boundary.",Drainage,High
+50,"Slight blockage in the apartment drainage line.",Drainage,Low
+51,"Tree fallen on the road blocking traffic.",Tree,High
+52,"Overgrown branches touching electric wires.",Tree,High
+53,"Need tree trimming near streetlights for visibility.",Tree,Medium
+54,"Dead tree leaning dangerously over footpath.",Tree,High
+55,"Request to plant more trees in neighborhood.",Tree,Low
+56,"Branches dropping dry leaves and creating mess.",Tree,Low
+57,"Tree roots damaging footpath near our gate.",Tree,Medium
+58,"Fallen tree branch blocking footpath since morning.",Tree,Medium
+59,"Trees near the park need pruning.",Tree,Low
+60,"Sapling planted by residents needs protection fence.",Tree,Low
+61,"Street vendor blocking footpath near market.",Others,Low
+62,"Loud construction noise at night disturbing residents.",Others,Medium
+63,"Public toilet near bus stop not maintained properly.",Others,Medium
+64,"Stray dogs causing trouble in residential area.",Others,Medium
+65,"Need more street signs at new junction.",Others,Low
+66,"Unauthorized parking blocking main road.",Others,Medium
+67,"Broken bench in public park needs replacement.",Others,Low
+68,"Missing speed breaker near school, causing speeding issues.",Others,High
+69,"Public dustbin missing at the main square.",Others,Low
+70,"Request to repair the footpath near hospital.",Others,Medium

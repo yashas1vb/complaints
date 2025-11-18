@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Officer Dashboard — Jan Shikayat Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="bg-gray-100 text-gray-900 font-[Inter]">
+    <!-- Navbar -->
+    <header class="bg-white shadow-sm border-b">
+      <div
+        class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="h-9 w-9 rounded-sm bg-blue-700 text-white flex items-center justify-center text-sm font-semibold"
+          >
+            JS
+          </div>
+          <div>
+            <h1 class="text-xl font-semibold">Officer Dashboard</h1>
+            <p class="text-xs text-gray-500">
+              Jan Shikayat Portal • Government of India
+            </p>
+          </div>
+        </div>
+        <button
+          id="logoutBtn"
+          class="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600"
+        >
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+      <!-- Filters Section -->
+      <section
+        class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-6"
+      >
+        <h2 class="text-lg font-semibold mb-4">Filters</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <select
+            id="filterDepartment"
+            class="px-3 py-2 border border-gray-300 rounded-md bg-white text-sm"
+          >
+            <option value="">Department</option>
+            <option>Municipal Services</option>
+            <option>Public Works</option>
+            <option>Water Supply</option>
+            <option>Electricity</option>
+            <option>Health & Family Welfare</option>
+            <option>Transport</option>
+            <option>Police</option>
+            <option>Education</option>
+          </select>
+
+          <select
+            id="filterCategory"
+            class="px-3 py-2 border border-gray-300 rounded-md bg-white text-sm"
+          >
+            <option value="">Category</option>
+            <option>Potholes</option>
+            <option>Garbage</option>
+            <option>Water</option>
+            <option>Electricity</option>
+            <option>Drainage</option>
+            <option>Others</option>
+          </select>
+
+          <select
+            id="filterUrgency"
+            class="px-3 py-2 border border-gray-300 rounded-md bg-white text-sm"
+          >
+            <option value="">Urgency</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+          </select>
+
+          <select
+            id="filterStatus"
+            class="px-3 py-2 border border-gray-300 rounded-md bg-white text-sm"
+          >
+            <option value="">Status</option>
+            <option>Pending</option>
+            <option>Assigned</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+            <option>Rejected</option>
+          </select>
+        </div>
+
+        <div class="mt-4 flex justify-end gap-2">
+          <button
+            id="clearFilters"
+            class="px-4 py-2 bg-gray-200 rounded-md text-sm hover:bg-gray-300"
+          >
+            Clear Filters
+          </button>
+          <button
+            id="applyFilters"
+            class="px-4 py-2 bg-blue-700 rounded-md text-white text-sm hover:bg-blue-800"
+          >
+            Apply Filters
+          </button>
+        </div>
+      </section>
+
+      <!-- Complaints Table -->
+      <section class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-semibold">Complaints</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <thead class="bg-gray-100 border-y">
+              <tr>
+                <th class="p-3 text-left">Subject</th>
+                <th class="p-3 text-left">Category</th>
+                <th class="p-3 text-left">Urgency</th>
+                <th class="p-3 text-left">Status</th>
+                <th class="p-3 text-left">Submitted</th>
+                <th class="p-3 text-left">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="complaintsTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Complaint Details Modal -->
+    <div
+      id="detailsModal"
+      class="fixed inset-0 hidden items-center justify-center bg-black/40 backdrop-blur-sm"
+    >
+      <div class="bg-white rounded-xl shadow-xl w-full max-w-2xl p-6 relative">
+        <button
+          id="closeModal"
+          class="absolute top-3 right-3 px-2 py-1 bg-gray-200 rounded-md hover:bg-gray-300"
+        >
+          X
+        </button>
+
+        <h2 class="text-xl font-semibold mb-4">Complaint Details</h2>
+
+        <div id="modalContent" class="space-y-3 text-sm"></div>
+      </div>
+    </div>
+
+    <script src="/officer/dashboard.js"></script>
+  </body>
+</html>

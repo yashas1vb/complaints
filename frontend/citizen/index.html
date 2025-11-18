@@ -1,0 +1,961 @@
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jan Shikayat Portal — Citizen Complaint Categorizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="antialiased bg-gray-50 text-gray-900 font-[Inter]">
+    <!-- Modal State Controller -->
+    <input id="citizen-modal" type="checkbox" class="peer hidden" />
+    <div class="min-h-screen flex flex-col">
+      <!-- Header -->
+      <header class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-3">
+              <div
+                class="h-9 w-9 rounded-sm bg-blue-700 text-white flex items-center justify-center tracking-tight text-sm font-semibold shadow-sm select-none"
+              >
+                JS
+              </div>
+              <div>
+                <div
+                  class="text-[20px] md:text-[22px] tracking-tight font-semibold text-gray-900"
+                >
+                  Jan Shikayat Portal
+                </div>
+                <div class="text-xs text-gray-500">
+                  जन शिकायत पोर्टल • Government of India
+                </div>
+              </div>
+            </div>
+            <div class="hidden md:flex items-center gap-2 text-sm">
+              <span
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-gray-200 bg-white hover:bg-gray-50 transition-colors"
+              >
+                <!-- shield icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 text-blue-700"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 3l7.5 3v6c0 5-3.5 9-7.5 9S4.5 17 4.5 12V6L12 3z"
+                  ></path>
+                </svg>
+                Authorized Access
+              </span>
+              <label
+                for="officer-modal"
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-gray-200 bg-white hover:bg-gray-50 transition-colors cursor-pointer"
+              >
+                <!-- log-in icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 text-gray-700"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-9A2.25 2.25 0 002.25 5.25v13.5A2.25 2.25 0 004.5 21h9a2.25 2.25 0 002.25-2.25V15M12 9l3 3m0 0l-3 3m3-3H6"
+                  ></path>
+                </svg>
+                Officer Login
+              </label>
+            </div>
+          </div>
+        </div>
+        <!-- Tricolor accent -->
+        <div class="w-full h-[3px] grid grid-cols-3">
+          <div class="bg-[#ff7a00]"></div>
+          <div class="bg-gray-200"></div>
+          <div class="bg-[#138808]"></div>
+        </div>
+      </header>
+
+      <!-- Top Nav -->
+      <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-2 py-2">
+            <a
+              href="#submit"
+              class="px-3 py-2 rounded-md text-sm font-medium text-blue-700 bg-blue-50 border border-blue-200 hover:bg-blue-100 transition-colors"
+              >Submit Complaint</a
+            >
+            <a
+              href="#dashboard"
+              class="px-3 py-2 rounded-md text-sm font-medium text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition-colors"
+              >Officer Dashboard</a
+            >
+            <span class="ml-auto text-xs text-gray-500"
+              >Helpline: 1800-000-000 | support@jan.gov.in</span
+            >
+          </div>
+        </div>
+      </nav>
+
+      <!-- Main -->
+      <main class="flex-1">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+          <!-- Submit Complaint Section -->
+          <section id="submit" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-4">
+              <h1
+                class="text-[26px] tracking-tight font-semibold text-gray-900"
+              >
+                Register a Complaint
+              </h1>
+              <span
+                class="inline-flex items-center gap-2 text-xs px-2.5 py-1 rounded-md border border-gray-200 bg-white text-gray-600"
+              >
+                <!-- info icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-3.5 w-3.5 text-gray-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M12 16v-4"></path>
+                  <path d="M12 8h.01"></path>
+                </svg>
+                Your details are required to contact you for resolution
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Form -->
+              <div class="lg:col-span-2">
+                <div
+                  class="bg-white rounded-xl border border-gray-200 shadow-sm"
+                >
+                  <div
+                    class="px-5 py-4 border-b border-gray-200 flex items-center justify-between"
+                  >
+                    <div class="flex items-center gap-2">
+                      <!-- file-text icon -->
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5 text-blue-700"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      >
+                        <path
+                          d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                        ></path>
+                        <path d="M14 2v6h6"></path>
+                        <path d="M16 13H8"></path>
+                        <path d="M16 17H8"></path>
+                        <path d="M10 9H8"></path>
+                      </svg>
+                      <h2 class="text-[18px] tracking-tight font-semibold">
+                        Complaint Details
+                      </h2>
+                    </div>
+                    <span class="text-xs text-gray-500"
+                      >All fields marked with * are mandatory</span
+                    >
+                  </div>
+                  <div class="p-5 space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label class="block text-sm text-gray-700 mb-1"
+                          >Subject *</label
+                        >
+                        <input
+                          id="subject"
+                          type="text"
+                          placeholder="Brief title of your complaint"
+                          class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 placeholder:text-gray-400 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label class="block text-sm text-gray-700 mb-1"
+                          >Department (optional)</label
+                        >
+                        <select
+                          id="department"
+                          class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 text-sm"
+                        >
+                          <option value="">Select department</option>
+                          <option>Municipal Services</option>
+                          <option>Public Works</option>
+                          <option>Water Supply</option>
+                          <option>Electricity</option>
+                          <option>Health &amp; Family Welfare</option>
+                          <option>Transport</option>
+                          <option>Police</option>
+                          <option>Education</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label class="block text-sm text-gray-700 mb-1"
+                        >Complaint Description *</label
+                      >
+                      <textarea
+                        id="description"
+                        rows="6"
+                        placeholder="Describe the issue with relevant details like location, time, references, etc."
+                        class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 placeholder:text-gray-400 text-sm"
+                      ></textarea>
+                      <div class="mt-2 flex items-center justify-between">
+                        <div class="text-xs text-gray-500">
+                          Attach supporting images for quicker resolution
+                        </div>
+                        <div class="inline-flex items-center gap-2">
+                          <span class="text-xs text-gray-500"
+                            >Auto-categorized urgency:</span
+                          >
+                          <span
+                            class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full border border-amber-300 bg-amber-50 text-amber-700"
+                          >
+                            <!-- alert-triangle icon -->
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="h-3.5 w-3.5"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                            >
+                              <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+                              ></path>
+                              <line x1="12" y1="9" x2="12" y2="13"></line>
+                              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                            </svg>
+                            Medium
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div class="flex flex-col">
+                        <label class="block text-sm text-gray-700 mb-1"
+                          >Place of Incident *</label
+                        >
+                        <input
+                          id="place"
+                          type="text"
+                          placeholder="Locality, landmark, ward"
+                          class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 placeholder:text-gray-400 text-sm"
+                        />
+                      </div>
+                      <div class="flex flex-col">
+                        <label class="block text-sm text-gray-700 mb-1"
+                          >Date of Incident (optional)</label
+                        >
+                        <input
+                          id="incidentDate"
+                          type="date"
+                          class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 text-sm"
+                        />
+                      </div>
+                    </div>
+
+                    <div
+                      class="flex flex-col md:flex-row md:items-center md:justify-between gap-3"
+                    >
+                      <div class="flex items-center gap-3">
+                        <label
+                          for="imageUpload"
+                          class="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-gray-300 bg-white hover:bg-gray-50 hover:border-gray-400 transition-colors cursor-pointer"
+                        >
+                          <!-- image icon -->
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-4.5 w-4.5 text-gray-700"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                          >
+                            <rect
+                              x="3"
+                              y="3"
+                              width="18"
+                              height="18"
+                              rx="2"
+                            ></rect>
+                            <circle cx="9" cy="9" r="2"></circle>
+                            <path d="M21 15l-3.5-3.5a2 2 0 0 0-3 0L7 19"></path>
+                          </svg>
+                          Upload Image
+                        </label>
+                        <input
+                          id="imageUpload"
+                          type="file"
+                          accept="image/*"
+                          class="hidden"
+                        />
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <button
+                          class="inline-flex items-center justify-center px-4 py-2 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-colors"
+                        >
+                          Save Draft
+                        </button>
+                        <button
+                          id="submitComplaint"
+                          class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-blue-700 text-white hover:bg-blue-800 transition-colors shadow-sm"
+                        >
+                          Submit Complaint
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Help / Info -->
+              <aside class="space-y-4">
+                <div
+                  class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"
+                >
+                  <div class="flex items-center gap-2 mb-2">
+                    <!-- clock icon -->
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-4.5 w-4.5 text-gray-700"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <h3 class="text-[16px] tracking-tight font-semibold">
+                      Processing Timelines
+                    </h3>
+                  </div>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• High urgency: within 24–48 hours</li>
+                    <li>• Medium urgency: 3–5 working days</li>
+                    <li>• Low urgency: 7–10 working days</li>
+                  </ul>
+                </div>
+                <div
+                  class="bg-white rounded-xl border border-gray-200 shadow-sm p-4"
+                >
+                  <div class="flex items-center gap-2 mb-2">
+                    <!-- help-circle icon -->
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="h-4.5 w-4.5 text-gray-700"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                    >
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 2-3 4"></path>
+                      <path d="M12 17h.01"></path>
+                    </svg>
+                    <h3 class="text-[16px] tracking-tight font-semibold">
+                      Guidelines
+                    </h3>
+                  </div>
+                  <ul class="text-sm text-gray-600 space-y-1.5">
+                    <li>• Provide accurate contact and location details</li>
+                    <li>• Avoid sharing sensitive personal information</li>
+                    <li>• Upload clear photos for verification</li>
+                  </ul>
+                </div>
+              </aside>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="mt-auto bg-white border-t border-gray-200">
+        <div
+          class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-gray-600"
+        >
+          <div>© 2025 Jan Shikayat Portal. All Rights Reserved.</div>
+          <div class="flex items-center gap-4">
+            <a href="#" class="hover:text-gray-900">About</a>
+            <a href="#" class="hover:text-gray-900">Terms</a>
+            <a href="#" class="hover:text-gray-900">Privacy</a>
+            <a href="#" class="hover:text-gray-900">Help</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Citizen Details Modal (opens on first load) -->
+    <label
+      for="citizen-modal"
+      class="fixed inset-0 bg-gray-900/40 backdrop-blur-sm opacity-100 pointer-events-auto peer-checked:opacity-0 peer-checked:pointer-events-none transition-opacity"
+    ></label>
+    <div
+      class="fixed inset-0 flex items-center justify-center p-4 opacity-100 pointer-events-auto peer-checked:opacity-0 peer-checked:pointer-events-none transition-opacity"
+    >
+      <div
+        class="w-full max-w-2xl bg-white rounded-2xl border border-gray-200 shadow-2xl"
+      >
+        <div
+          class="px-5 py-4 border-b border-gray-200 flex items-center justify-between"
+        >
+          <div class="flex items-center gap-2">
+            <!-- id-card icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 text-blue-700"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M7 9h10"></path>
+              <path d="M7 13h8"></path>
+              <circle cx="8.5" cy="16.5" r="0"></circle>
+            </svg>
+            <h3 class="text-[18px] tracking-tight font-semibold">
+              Citizen Details
+            </h3>
+          </div>
+          <label
+            for="citizen-modal"
+            class="inline-flex items-center justify-center h-8 w-8 rounded-md border border-gray-200 hover:bg-gray-50 hover:border-gray-300 cursor-pointer"
+          >
+            <!-- x icon -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 text-gray-700"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </label>
+        </div>
+
+        <div class="p-5">
+          <p class="text-sm text-gray-600 mb-4">
+            Please provide your contact information and complaint location to
+            proceed.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm text-gray-700 mb-1"
+                >Full Name *</label
+              >
+              <div
+                class="flex items-center gap-2 px-3 py-2 rounded-md border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-blue-600/20 focus-within:border-blue-600"
+              >
+                <!-- user icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 text-gray-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M20 21a8 8 0 1 0-16 0"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <input
+                  id="citizenName"
+                  type="text"
+                  placeholder="Enter your name"
+                  class="w-full outline-none text-sm placeholder:text-gray-400"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-700 mb-1"
+                >Mobile Number *</label
+              >
+              <div
+                class="flex items-center gap-2 px-3 py-2 rounded-md border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-blue-600/20 focus-within:border-blue-600"
+              >
+                <!-- phone icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 text-gray-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M22 16.92V21a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2 4.18 2 2 0 0 1 4 2h4.09a2 2 0 0 1 2 1.72l.57 3.43a2 2 0 0 1-.5 1.65L9.91 10a16 16 0 0 0 6 6l1.2-1.25a2 2 0 0 1 1.65-.5l3.43.57A2 2 0 0 1 22 16.92z"
+                  ></path>
+                </svg>
+                <input
+                  id="citizenMobile"
+                  type="tel"
+                  placeholder="10-digit mobile"
+                  class="w-full outline-none text-sm placeholder:text-gray-400"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm text-gray-700 mb-1"
+                >Email (optional)</label
+              >
+              <div
+                class="flex items-center gap-2 px-3 py-2 rounded-md border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-blue-600/20 focus-within:border-blue-600"
+              >
+                <!-- mail icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 text-gray-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M4 4h16v16H4z" opacity="0"></path>
+                  <path d="M4 4h16v16H4z"></path>
+                  <path d="M22 6l-10 7L2 6"></path>
+                </svg>
+                <input
+                  id="citizenEmail"
+                  type="email"
+                  placeholder="you@example.com"
+                  class="w-full outline-none text-sm placeholder:text-gray-400"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-700 mb-1"
+                >Place of Complaint *</label
+              >
+              <div
+                class="flex items-center gap-2 px-3 py-2 rounded-md border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-blue-600/20 focus-within:border-blue-600"
+              >
+                <!-- map-pin icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 text-gray-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <input
+                  id="citizenArea"
+                  type="text"
+                  placeholder="Area, ward, landmark"
+                  class="w-full outline-none text-sm placeholder:text-gray-400"
+                />
+              </div>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm text-gray-700 mb-1"
+                >Full Address *</label
+              >
+              <input
+                id="citizenAddress"
+                type="text"
+                placeholder="House no., street, locality"
+                class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 text-sm placeholder:text-gray-400"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-700 mb-1"
+                >City/District *</label
+              >
+              <input
+                id="citizenCity"
+                type="text"
+                placeholder="City or district"
+                class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 text-sm placeholder:text-gray-400"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-700 mb-1">State/UT *</label>
+              <select
+                id="citizenState"
+                class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 text-sm"
+              >
+                <option value="">Select State/UT</option>
+                <option>Andhra Pradesh</option>
+                <option>Assam</option>
+                <option>Bihar</option>
+                <option>Chhattisgarh</option>
+                <option>Delhi</option>
+                <option>Gujarat</option>
+                <option>Haryana</option>
+                <option>Himachal Pradesh</option>
+                <option>Jammu &amp; Kashmir</option>
+                <option>Jharkhand</option>
+                <option>Karnataka</option>
+                <option>Kerala</option>
+                <option>Madhya Pradesh</option>
+                <option>Maharashtra</option>
+                <option>Odisha</option>
+                <option>Punjab</option>
+                <option>Rajasthan</option>
+                <option>Tamil Nadu</option>
+                <option>Telangana</option>
+                <option>Uttar Pradesh</option>
+                <option>Uttarakhand</option>
+                <option>West Bengal</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-700 mb-1">PIN Code *</label>
+              <input
+                id="citizenPIN"
+                type="text"
+                inputmode="numeric"
+                placeholder="6-digit PIN"
+                class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600 text-sm placeholder:text-gray-400"
+              />
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between">
+            <label
+              class="inline-flex items-center gap-2 text-sm text-gray-600 cursor-pointer"
+            >
+              <input
+                type="checkbox"
+                class="h-4 w-4 rounded border-gray-300 text-blue-700 focus:ring-blue-600"
+              />
+              Remember details for this session
+            </label>
+            <div class="flex items-center gap-2">
+              <label
+                for="citizen-modal"
+                class="inline-flex items-center justify-center px-4 py-2 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400 cursor-pointer transition-colors"
+              >
+                Cancel
+              </label>
+              <label
+                for="citizen-modal"
+                class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-blue-700 text-white hover:bg-blue-800 cursor-pointer transition-colors shadow-sm"
+              >
+                Save &amp; Continue
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Officer Login Modal -->
+    <div class="relative">
+      <input id="officer-modal" type="checkbox" class="peer hidden" />
+      <!-- Overlay -->
+      <label
+        for="officer-modal"
+        class="fixed inset-0 bg-gray-900/40 backdrop-blur-sm opacity-0 pointer-events-none peer-checked:opacity-100 peer-checked:pointer-events-auto transition-opacity"
+      ></label>
+      <!-- Modal -->
+      <div
+        class="fixed inset-0 flex items-center justify-center p-4 opacity-0 pointer-events-none peer-checked:opacity-100 peer-checked:pointer-events-auto transition-opacity"
+      >
+        <div
+          class="w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-2xl"
+        >
+          <div
+            class="px-5 py-4 border-b border-gray-200 flex items-center justify-between"
+          >
+            <div class="flex items-center gap-2">
+              <!-- badge-check icon -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-blue-700"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path
+                  d="M7.5 4.21A2 2 0 0 1 9.06 3h5.88a2 2 0 0 1 1.56.79l1.88 2.5a2 2 0 0 1 .39 1.18V15a4 4 0 0 1-4 4h-6a4 4 0 0 1-4-4V7.47a2 2 0 0 1 .39-1.18z"
+                ></path>
+                <path d="M9 12l2 2 4-4"></path>
+              </svg>
+              <h3 class="text-[18px] tracking-tight font-semibold">
+                Officer Login
+              </h3>
+            </div>
+            <label
+              for="officer-modal"
+              class="inline-flex items-center justify-center h-8 w-8 rounded-md border border-gray-200 hover:bg-gray-50 hover:border-gray-300 cursor-pointer"
+            >
+              <!-- x icon -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-4 w-4 text-gray-700"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </label>
+          </div>
+          <div class="p-5 space-y-4">
+            <div>
+              <label class="block text-sm text-gray-700 mb-1"
+                >Official Email or ID</label
+              >
+              <div
+                class="flex items-center gap-2 px-3 py-2 rounded-md border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-blue-600/20 focus-within:border-blue-600"
+              >
+                <!-- mail icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 text-gray-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path d="M4 4h16v16H4z" opacity="0"></path>
+                  <path d="M4 4h16v16H4z"></path>
+                  <path d="M22 6l-10 7L2 6"></path>
+                </svg>
+                <input
+                  id="officerEmail"
+                  type="text"
+                  placeholder="name@dept.gov.in or Officer ID"
+                  class="w-full outline-none text-sm placeholder:text-gray-400"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm text-gray-700 mb-1">Password</label>
+              <div
+                class="flex items-center gap-2 px-3 py-2 rounded-md border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-blue-600/20 focus-within:border-blue-600"
+              >
+                <!-- lock icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 text-gray-500"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <input
+                  id="officerPassword"
+                  type="password"
+                  placeholder="Enter your password"
+                  class="w-full outline-none text-sm placeholder:text-gray-400"
+                />
+              </div>
+              <div class="mt-2 flex items-center justify-between">
+                <label
+                  class="inline-flex items-center gap-2 text-sm text-gray-600 cursor-pointer"
+                >
+                  <input
+                    type="checkbox"
+                    class="h-4 w-4 rounded border-gray-300 text-blue-700 focus:ring-blue-600"
+                  />
+                  Remember me
+                </label>
+                <a href="#" class="text-sm text-blue-700 hover:text-blue-800"
+                  >Forgot password?</a
+                >
+              </div>
+            </div>
+            <div class="pt-2 flex items-center justify-end gap-2">
+              <label
+                for="officer-modal"
+                class="inline-flex items-center justify-center px-4 py-2 rounded-md border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-400 cursor-pointer transition-colors"
+              >
+                Cancel
+              </label>
+              <button
+                id="officerLoginBtn"
+                class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-blue-700 text-white hover:bg-blue-800 transition-colors shadow-sm"
+              >
+                <!-- log-in icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-4 w-4 mr-2 -ml-0.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-9A2.25 2.25 0 002.25 5.25v13.5A2.25 2.25 0 004.5 21h9a2.25 2.25 0 002.25-2.25V15M12 9l3 3m0 0l-3 3m3-3H6"
+                  ></path>
+                </svg>
+                Sign in
+              </button>
+              <p class="text-sm text-gray-600">
+                   Don't have an account?
+                <label for="officer-signup-modal" class="text-blue-700 hover:underline cursor-pointer">
+               Sign up
+               </label>
+              </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Officer Signup Modal -->
+<div class="relative">
+  <input id="officer-signup-modal" type="checkbox" class="peer hidden" />
+
+  <!-- Overlay -->
+  <label
+    for="officer-signup-modal"
+    class="fixed inset-0 bg-gray-900/40 backdrop-blur-sm opacity-0 pointer-events-none peer-checked:opacity-100 peer-checked:pointer-events-auto transition-opacity"
+  ></label>
+
+  <!-- Modal -->
+  <div
+    class="fixed inset-0 flex items-center justify-center p-4 opacity-0 pointer-events-none peer-checked:opacity-100 peer-checked:pointer-events-auto transition-opacity"
+  >
+    <div class="w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-2xl">
+      
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-700" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3l7 4v5c0 5-3.5 9-7 9s-7-4-7-9V7l7-4z" />
+          </svg>
+          <h3 class="text-[18px] tracking-tight font-semibold">Officer Signup</h3>
+        </div>
+
+        <label
+          for="officer-signup-modal"
+          class="inline-flex items-center justify-center h-8 w-8 rounded-md border border-gray-200 hover:bg-gray-50 hover:border-gray-300 cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-700" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </label>
+      </div>
+
+      <!-- Form -->
+      <div class="p-5 space-y-4">
+
+        <!-- Name -->
+        <div>
+          <label class="block text-sm text-gray-700 mb-1">Full Name</label>
+          <input id="signupName" type="text"
+            class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:ring-2 focus:ring-green-600/20 focus:border-green-600 outline-none text-sm"
+            placeholder="Enter your full name" />
+        </div>
+
+        <!-- Email -->
+        <div>
+          <label class="block text-sm text-gray-700 mb-1">Official Email</label>
+          <input id="signupEmail" type="email"
+            class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:ring-2 focus:ring-green-600/20 focus:border-green-600 outline-none text-sm"
+            placeholder="name@dept.gov.in" />
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label class="block text-sm text-gray-700 mb-1">Password</label>
+          <input id="signupPassword" type="password"
+            class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:ring-2 focus:ring-green-600/20 focus:border-green-600 outline-none text-sm"
+            placeholder="Create a password" />
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+          <label class="block text-sm text-gray-700 mb-1">Confirm Password</label>
+          <input id="signupConfirmPassword" type="password"
+            class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:ring-2 focus:ring-green-600/20 focus:border-green-600 outline-none text-sm"
+            placeholder="Re-enter password" />
+        </div>
+
+        <!-- Department -->
+        <div>
+          <label class="block text-sm text-gray-700 mb-1">Department</label>
+          <select id="signupDepartment"
+            class="w-full px-3 py-2 rounded-md border border-gray-300 bg-white focus:ring-2 focus:ring-green-600/20 focus:border-green-600 outline-none text-sm">
+            <option value="">Select Department</option>
+            <option>Municipal Services</option>
+            <option>Public Works</option>
+            <option>Water Supply</option>
+            <option>Electricity</option>
+            <option>Health</option>
+            <option>Police</option>
+            <option>Transport</option>
+            <option>Education</option>
+          </select>
+        </div>
+
+        <!-- Hidden Role -->
+        <input type="hidden" id="signupRole" value="Officer" />
+
+        <!-- Buttons -->
+        <div class="pt-2 flex flex-col items-center gap-3">
+
+          <button
+            id="officerSignupBtn"
+            class="w-full inline-flex items-center justify-center px-4 py-2 rounded-md bg-green-700 text-white hover:bg-green-800 transition shadow-sm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 -ml-0.5" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 16l-4-4h3V8h2v4h3l-4 4z" />
+            </svg>
+            Create Account
+          </button>
+
+          <p class="text-sm text-gray-600">
+            Already have an account?
+            <label for="officer-modal" class="text-blue-700 hover:underline cursor-pointer">
+              Login here
+            </label>
+          </p>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+  </body>
+  <script src="/citizen/script.js"></script>
+</html>
